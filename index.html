@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lista de Boletos - RifasUni</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f6f6f6;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: #0a4bad;
+      color: white;
+      padding: 15px;
+      text-align: center;
+      font-size: 22px;
+    }
+    .container {
+      width: 95%;
+      max-width: 900px;
+      margin: 20px auto;
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 0 8px rgba(0,0,0,0.1);
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 12px;
+      font-size: 16px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+    .boletos {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+      gap: 10px;
+    }
+    .boleto {
+      background: #e9e9e9;
+      padding: 15px;
+      font-size: 18px;
+      font-weight: bold;
+      text-align: center;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .boleto.asignado {
+      background: #ffd700;
+    }
+  </style>
+</head>
+<body>
+  <header>Lista de Boletos - RifasUni</header>
+  <div class="container">
+    <input type="text" id="search" placeholder="Buscar nombre o número..." onkeyup="buscar()">
+
+    <div id="lista" class="boletos"></div>
+  </div>
+
+  <script>
+    const boletos = Array.from({length: 400}, (_, i) => ({ num: i+1, nombre: "" }));
+
+    function render() {
+      const cont = document.getElementById("lista");
+      cont.innerHTML = "";
+      boletos.forEach(b => {
+        const div = document.createElement("div");
+        div.className = "boleto" + (b.nombre ? " asignado" : "");
+        div.textContent = b.num + (b.nombre ? `\n${b.nombre}` : "");
+        div.onclick = () => asignar(b.num);
+        cont.appendChild(div);
+      });
+    }
+
+    function asignar(num) {
+      const nombre = prompt("Asignar nombre a boleto " + num + ":", boletos[num-1].nombre);
+      if (nombre !== null) {
+        boletos[num-1].nombre = nombre.trim();
+        render();
+      }
+    }
+
+    function buscar() {
+      const q = document.getElementById("search").value.toLowerCase();
+      document.querySelectorAll('.boleto').forEach(div => {
+        div.style.display = div.textContent.toLowerCase().includes(q) ? "block" : "none";
+      });
+    }
+
+    render();
+  </script>
+</body>
+</html>
